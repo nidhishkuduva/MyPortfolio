@@ -5,7 +5,7 @@ A responsive and optimized single-page developer portfolio website built using *
 ---
 
 ## 🚀 Live Demo & Repository
-- **GitHub Repository**: [GitHub Repository Link](https://github.com/nidhish-dev/my-portfolio)
+- **GitHub Repository**: [GitHub Repository Link](https://github.com/nidhishkuduva/MyPortfolio)
 - **Live Deployment**: [Live Link](https://my-portfolio-nu-eight-98.vercel.app/) 
 
 ---
