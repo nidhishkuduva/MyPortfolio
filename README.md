@@ -5,8 +5,8 @@ A responsive and optimized single-page developer portfolio website built using *
 ---
 
 ## 🚀 Live Demo & Repository
-- **GitHub Repository**: [GitHub Repository Link](https://github.com/nidhish-dev/my-portfolio) *(Replace with your actual repository link)*
-- **Live Deployment**: [Live Link](https://nidhish-portfolio.vercel.app) *(Replace with your actual deployment URL)*
+- **GitHub Repository**: [GitHub Repository Link](https://github.com/nidhish-dev/my-portfolio)
+- **Live Deployment**: [Live Link](https://my-portfolio-nu-eight-98.vercel.app/) 
 
 ---
 
@@ -125,17 +125,16 @@ To map a professional custom domain (e.g., `www.yourname.com`):
 2. **Provision SSL**:
    - Vercel and Netlify configure SSL automatically via *Let's Encrypt*. Once your DNS propagates (usually takes 10 minutes to a few hours), SSL will be active and your site will be served securely over HTTPS.
 
----
-
 ## 💡 Challenges Faced & Solutions
 
-### Challenge 1: Keep CSS Simple and Avoid Variables while Supporting Theme Switching
-- **Detail**: Designing dark/light themes usually requires extensive CSS custom variables or Tailwind classes, which conflicts with keeping the CSS basic and utilizing simple elements.
-- **Solution**: Handled this natively using Bootstrap 5's builtin theme engine. By toggling `data-bs-theme="dark"` / `data-bs-theme="light"` on the document root element inside `AppThemeContext`, all standard Bootstrap components (cards, text colors, navbar, headers) adapt automatically. Custom styles in `index.css` were kept under 15 lines, with zero variable definitions.
+### Challenge 1: Implementing Dark/Light Theme Switching with Minimal and Basic CSS
+- **Problem**: Designing a theme switcher usually requires maintaining extensive custom CSS variables or writing duplicate rules, which complicates styling and goes against keeping CSS basic and simple.
+- **Solution**: Utilized Bootstrap 5's built-in theme engine. By managing a simple React Context (`AppThemeContext.jsx`) that toggles the `data-bs-theme` attribute (`dark` or `light`) on the document root element, standard Bootstrap components automatically switch colors. This kept custom style overrides under 15 lines with zero custom variables.
 
-### Challenge 2: Reducing Initial Page Load Weight & Network Overhead
-- **Detail**: Bundling an entire portfolio (Timeline data, filtered Projects, form logic, and styling) increases the entry size, harming page speed scores.
-- **Solution**:
-  - Implemented dynamic code-splitting. Code-heavy segments like `Projects`, `Resume`, and `Contact` are loaded asynchronously using `React.lazy()` and rendered within a fallback `<Suspense>` container.
-  - Configured Rollup build tools to split dependencies into a cached `vendor` chunk.
-  - Used scalable vector SVGs instead of heavy raster images.
+### Challenge 2: Minimizing Bundle Size & Enhancing Page Performance
+- **Problem**: Bundling all portfolio components, timeline data, project cards, and libraries (like Bootstrap) into a single JavaScript file creates a heavy initial payload, leading to slow page rendering.
+- **Solution**: Implemented dynamic code-splitting using React's native `lazy()` and `Suspense` APIs. Heavier, non-critical sections (such as Projects, Resume, and Contact) are loaded asynchronously only when needed. Also configured Vite's build settings to separate third-party vendor libraries (`node_modules`) into a distinct chunk, allowing browsers to cache dependencies separately.
+
+### Challenge 3: Managing Static Asset Paths and Natively Downloading the Resume PDF
+- **Problem**: Correctly referencing and serving local assets (like a PDF resume) in React + Vite can result in broken URLs or non-functional download links after code compilation and production bundling.
+- **Solution**: Imported the PDF file directly as an ES module within `Resume.jsx`. This leverages Vite's static asset tracker, ensuring the bundler compiles the PDF with a hashed filename. Binding this imported reference to an `<a>` tag with the `download` attribute allows the browser to trigger a native download.
