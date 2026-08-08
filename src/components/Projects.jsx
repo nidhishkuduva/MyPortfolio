@@ -67,7 +67,7 @@ const Projects = () => {
       category: 'React',
       description: 'A modern, dynamic interface for exploring and visualizing user repositories and followers from the GitHub platform. This application demonstrates efficient API integration, interactive data presentation, and responsive UI design principles using React.js and Bootstrap.',
       tech: ['React', 'Fetch API', 'Bootstrap', 'Context API'],
-      demoLink: 'https://example.com/demo/GithubList',
+      demoLink: 'https://githublist-puce.vercel.app/',
       codeLink: 'https://github.com/nidhishkuduva/GithubList',
       icon: 'bi-git',
       color: '#6f42c1'
